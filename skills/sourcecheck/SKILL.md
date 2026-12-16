@@ -25,7 +25,7 @@ Goal: after this check, every concrete claim in the text is either backed by a s
    node "${CLAUDE_PLUGIN_ROOT}/scripts/extract-claims.mjs" <file-or-directory>
    ```
 
-   It prints JSON: one entry per sentence with numbers, dates, percentages, amounts or quotes, with its line, the links in the same paragraph, and a `source` of `text`, `json-ld` or `meta`. It works locally and does not fetch anything. It cannot see claims without digits (names, titles, "the largest", "free", "first"): add those by reading the text yourself.
+   It prints JSON: one entry per sentence with numbers, dates, percentages, amounts or quotes, with its line, the links in the same paragraph, and a `source` of `text`, `json-ld` or `meta`. Legal references (`§ 38 Abs. 1 UStG`, `Art. 6 DSGVO`, `Section 38(1)`) are listed in `legalRefs`: check them like numbers (right paragraph, current version). It works locally and does not fetch anything. It cannot see claims without digits (names, titles, "the largest", "free", "first"): add those by reading the text yourself.
 
 2. **Assign a source to each claim.** First the link in the same paragraph, then a footnote or reference, then a sources section at the end. If none fits, the claim has no source: plan to find a primary source (step 5) or treat it as unverifiable.
 

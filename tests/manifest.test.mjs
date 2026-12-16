@@ -30,6 +30,8 @@ test('plugin.json is valid and declares no network hosts', () => {
   assert.ok(p.description.length > 20);
   assert.deepEqual(p.network, { hosts: [] });
   assert.equal(p.version, json('package.json').version, 'plugin.json and package.json versions match');
+  assert.equal(p.version, json('package-lock.json').version, 'package-lock.json version matches');
+  assert.equal(p.version, /export const VERSION = '([^']+)'/.exec(read('scripts/extract-claims.mjs'))[1], 'script VERSION matches');
 });
 
 test('marketplace.json lists the plugin from ./', () => {

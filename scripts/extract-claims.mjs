@@ -2,8 +2,8 @@
 // sourcecheck: extract checkable claims from HTML or Markdown.
 //
 // Finds sentences that contain amounts (EUR/USD/..., de and en notation), dates,
-// percentages, other numbers and longer quotations, and attaches the links that
-// appear in the same paragraph. HTML <script>/<style> content is ignored, except
+// percentages, other numbers, longer quotations and legal references (§, Art., Section),
+// and attaches the links that appear in the same paragraph. HTML <script>/<style> content is ignored, except
 // JSON-LD (<script type="application/ld+json">), which is reported separately as
 // structured data. Output is JSON on stdout.
 //
@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.1';
 
 // ---------------------------------------------------------------- patterns
 
@@ -70,6 +70,33 @@ export function findMatches(sentence) {
   return out.sort((a, b) => a.index - b.index).map(({ kind, text }) => ({ kind, text }));
 }
 
+// Legal references (kind "legal-ref"): "§ 38 Abs. 1 Z 3 UStG", "§§ 38–40", "Art. 6 Abs. 1 lit. f DSGVO",
+// "Art 55 B-VG", "Section 38(1)", "Article 6(1)(f) GDPR". They are reported in their own field
+// `legalRefs`, next to `matches`, so that existing consumers see the same `matches` and `kinds`.
+const LEGAL_HEAD = String.raw`(?:§§?|(?<![A-Za-zÄÖÜäöüß])(?:Artikel|Artt?\.|Art(?=\s\d+[a-z]?(?![\w,-]|\.\d))|Articles?|Sections?|Secs?\.|Paragra(?:f|ph)(?:en)?))`;
+const LEGAL_NUM = String.raw`\d+[a-z]?(?![\w])(?:\((?:\d+[a-z]?|[a-z]{1,4})\))*`;
+const LEGAL_REF = new RegExp(
+  `${LEGAL_HEAD}\\s?${LEGAL_NUM}` +
+  String.raw`(?:\s?(?:[-–]|bis|to)\s?${LEGAL_NUM}|\s?ff?\.)?` + // range: §§ 38–40, § 5 ff.
+  String.raw`(?:\s?(?:Abs\.?|Absatz|UAbs\.?)\s?\d+[a-z]?(?![\w]))?` +
+  String.raw`(?:\s?(?:Satz|S\.)\s?\d+(?![\w]))?` +
+  String.raw`(?:\s?(?:Z\.?|Ziffer|Nr\.?)\s?\d+[a-z]?(?![\w]))?` +
+  String.raw`(?:\s?(?:lit\.?|Buchstabe)\s?[a-z](?![\w])\)?)?` +
+  // law abbreviation: at least two capitals (UStG, ASVG, GewO, B-VG, DSGVO, GDPR), optional year (TKG 2021)
+  String.raw`(?:\s(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*-)?[A-ZÄÖÜ][a-zäöüß]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*(?![\w-])(?:\s(?:19|20)\d{2}(?!\d))?)?`,
+  'g',
+);
+
+/** Find legal references (paragraphs, articles, sections) in one sentence. */
+export function findLegalRefs(sentence) {
+  const masked = sentence.replace(URL_IN_TEXT, (m) => ' '.repeat(m.length));
+  const out = [];
+  LEGAL_REF.lastIndex = 0;
+  let m;
+  while ((m = LEGAL_REF.exec(masked))) out.push({ kind: 'legal-ref', text: sentence.slice(m.index, m.index + m[0].length).trim() });
+  return out;
+}
+
 function plausibleDate(s) {
   const dmy = /^(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{2,4})$/.exec(s);
   if (dmy) return +dmy[1] >= 1 && +dmy[1] <= 31 && +dmy[2] >= 1 && +dmy[2] <= 12;
@@ -86,6 +113,32 @@ const ABBREV = /(?:\b(?:z|u|d|o|s|v|i|e|bzw|ca|Nr|Abs|Art|lit|Z|vgl|ggf|inkl|exk
 
 const ORDINAL_NEXT = new RegExp(`^(?:\\d|${MON}(?![A-Za-zäöü]))`);
 
+// German ordinals ("der 3. Absatz") look like a sentence end followed by a capitalised noun.
+// A dot after a bare number of 1 to 3 digits is read as an ordinal, not a sentence end, when
+//   (a) the next word is a month or a digit ("am 5. Jänner", "1. 1. 2027"), or
+//   (b) the next word is a typical ordinal noun or legal subdivision ("3. Absatz", "1. Z 3",
+//       "18. Lebensjahr", "2. Tag", "1. Runde"), or
+//   (c) the word before the number is an article, pronoun or contraction that announces an
+//       ordinal ("der 3. …", "am 2. …", "zum 1. …", "seinem 40. …").
+// Otherwise the dot ends the sentence ("im Jahr 2026. Danach …", "Es kostet 5. Das …").
+// Unavoidable edge case: rule (c) also joins a real sentence end like "Er kam am 3. Danach …";
+// such text is rare (the month is normally written out), and a joined sentence still lists
+// every claim, while a wrong split would separate a number from its noun.
+const ORDINAL_NOUN = /^(?:Abs\.?|Absatz|Absätze|Z\.?|Ziffer|lit\.?|Satz|S\.|Nr\.|UAbs\.?|Unterabsatz|Halbsatz|Hs\.|Tag|Tages|Woche|Monat|Monats|Quartal|Quartals|Halbjahr|Jahr|Jahres|Jahrhundert|Jahrhunderts|Jahrtausend|Lebensjahr|Lebensjahres|Geburtstag|Advent|Adventsonntag|Platz|Rang|Runde|Stufe|Stock|Etage|Klasse|Schulstufe|Kapitel|Abschnitt|Teil|Hauptstück|Auflage|Ausgabe|Bezirk|Gemeindebezirk|Reihe|Liga|Instanz|Lesung)(?![A-Za-zÄÖÜäöüß])/;
+const ORDINAL_PREV = new Set(('der die das den dem des am im zum zur vom beim ins ans ein eine einen einem einer eines ' +
+  'jeder jede jedes jeden jedem sein seine seinem seinen seiner seines ihr ihre ihrem ihren ihrer ihres ' +
+  'unser unsere unserem unseren unserer mein meine meinem meinen meiner dein deine deinem deinen deiner ' +
+  'dieser diese dieses diesem diesen').split(' '));
+
+function isOrdinalDot(before, after) {
+  if (/(?:^|[^\d$€£])\d{1,2}\.$/.test(before) && ORDINAL_NEXT.test(after)) return true; // (a)
+  // only a bare number counts: "$5.", "2,5.", "v1.2." and four-digit years are real sentence ends
+  if (!/(?:^|[\s(])\d{1,3}\.$/.test(before)) return false;
+  if (ORDINAL_NOUN.test(after)) return true; // (b)
+  const prev = /(?:^|\s)([A-Za-zÄÖÜäöüß]+)\s\d{1,3}\.$/.exec(before);
+  return !!prev && ORDINAL_PREV.has(prev[1].toLowerCase()); // (c)
+}
+
 /** Split a paragraph into sentences without breaking dates, ordinals or abbreviations. */
 export function splitSentences(text) {
   const t = text.replace(/\s+/g, ' ').trim();
@@ -96,10 +149,7 @@ export function splitSentences(text) {
   let m;
   while ((m = re.exec(t))) {
     const before = t.slice(start, m.index + 1);
-    if (/(?:^|[^\d$€£])\d{1,2}\.$/.test(before) && ORDINAL_NEXT.test(t.slice(re.lastIndex))) {
-      // "am 5. Jänner", "1. 1. 2027": a number before the dot is an ordinal, not a sentence end
-      continue;
-    }
+    if (isOrdinalDot(before, t.slice(re.lastIndex))) continue;
     if (ABBREV.test(before)) continue;
     out.push(t.slice(start, m.index + m[0].trimEnd().length).trim());
     start = re.lastIndex;
@@ -376,12 +426,13 @@ function claimsFrom(blocks, source, startId) {
   let id = startId;
   blocks.forEach((b, blockIndex) => {
     if (b.error) {
-      claims.push({ id: `c${++id}`, source, line: b.line, path: b.path, error: b.error, text: '', kinds: [], matches: [], links: [] });
+      claims.push({ id: `c${++id}`, source, line: b.line, path: b.path, error: b.error, text: '', kinds: [], matches: [], links: [], legalRefs: [] });
       return;
     }
     for (const sentence of splitSentences(b.text)) {
       const matches = findMatches(sentence);
-      if (!matches.length) continue;
+      const legalRefs = findLegalRefs(sentence);
+      if (!matches.length && !legalRefs.length) continue;
       const claim = {
         id: `c${++id}`,
         source,
@@ -394,6 +445,7 @@ function claimsFrom(blocks, source, startId) {
         kinds: [...new Set(matches.map((m) => m.kind))],
         matches,
         links: b.links,
+        legalRefs, // added in 0.2.1; kind "legal-ref"
       };
       claims.push(claim);
     }
@@ -407,6 +459,8 @@ function allLinks(blockLists) {
   return out;
 }
 
+const countRefs = (claims) => claims.reduce((n, c) => n + c.legalRefs.length, 0);
+
 export function extractFromHtml(html) {
   const { blocks, structured, meta } = htmlBlocks(html);
   const ld = jsonLdBlocks(structured);
@@ -418,14 +472,14 @@ export function extractFromHtml(html) {
     format: 'html',
     claims: [...text, ...structuredClaims, ...metaClaims],
     links: allLinks([blocks, ld]),
-    stats: { blocks: blocks.length, jsonLdBlocks: ld.length, claims: text.length + structuredClaims.length + metaClaims.length },
+    stats: { blocks: blocks.length, jsonLdBlocks: ld.length, claims: text.length + structuredClaims.length + metaClaims.length, legalRefs: countRefs([...text, ...structuredClaims, ...metaClaims]) },
   };
 }
 
 export function extractFromMarkdown(md) {
   const blocks = markdownBlocks(md);
   const claims = claimsFrom(blocks, 'text', 0);
-  return { format: 'markdown', claims, links: allLinks([blocks]), stats: { blocks: blocks.length, claims: claims.length } };
+  return { format: 'markdown', claims, links: allLinks([blocks]), stats: { blocks: blocks.length, claims: claims.length, legalRefs: countRefs(claims) } };
 }
 
 const HTML_EXT = new Set(['.html', '.htm', '.xhtml']);

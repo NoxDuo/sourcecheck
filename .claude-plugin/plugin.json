@@ -1,7 +1,7 @@
 {
   "name": "sourcecheck",
   "displayName": "sourcecheck",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Fact-check a text against its own sources before you publish: every number, date, deadline, price and quote is checked against the linked source, with a table of confirmed, corrected and unverifiable claims.",
   "author": {
     "name": "Unthinkable (Florian Gresak)",

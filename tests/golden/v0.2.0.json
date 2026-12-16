@@ -1,0 +1,336 @@
+{
+  "sample.html": {
+    "stats": {
+      "blocks": 11,
+      "jsonLdBlocks": 1,
+      "claims": 9
+    },
+    "claims": [
+      {
+        "id": "c1",
+        "source": "text",
+        "line": 32,
+        "block": 3,
+        "heading": "Example guide",
+        "text": "Die Umsatzgrenze liegt bei 55.000 € pro Jahr.",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "55.000 €"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/ustg",
+            "text": "Gesetz"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "source": "text",
+        "line": 32,
+        "block": 3,
+        "heading": "Example guide",
+        "text": "Laut Gesetz gilt das seit 1.1.2025.",
+        "kinds": [
+          "date"
+        ],
+        "matches": [
+          {
+            "kind": "date",
+            "text": "1.1.2025"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/ustg",
+            "text": "Gesetz"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "source": "text",
+        "line": 33,
+        "block": 4,
+        "heading": "Example guide",
+        "text": "The annual fee is $1,250.00 and drops by 12,5 % for members, see the price list.",
+        "kinds": [
+          "money",
+          "percent"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "$1,250.00"
+          },
+          {
+            "kind": "percent",
+            "text": "12,5 %"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.org/pricing",
+            "text": "price list"
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "source": "text",
+        "line": 35,
+        "block": 5,
+        "heading": "Example guide",
+        "text": "Deadline: 2027-01-01 (deadline table)",
+        "kinds": [
+          "date"
+        ],
+        "matches": [
+          {
+            "kind": "date",
+            "text": "2027-01-01"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/deadlines",
+            "text": "deadline table"
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "source": "text",
+        "line": 36,
+        "block": 6,
+        "heading": "Example guide",
+        "text": "The new rules apply from 1 January 2027.",
+        "kinds": [
+          "date"
+        ],
+        "matches": [
+          {
+            "kind": "date",
+            "text": "1 January 2027"
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "c6",
+        "source": "text",
+        "line": 39,
+        "block": 8,
+        "heading": "Example guide",
+        "text": "Die Steuer steigt auf 20 Prozent, der Freibetrag auf EUR 1.234,56.",
+        "kinds": [
+          "percent",
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "percent",
+            "text": "20 Prozent"
+          },
+          {
+            "kind": "money",
+            "text": "EUR 1.234,56"
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "c7",
+        "source": "text",
+        "line": 40,
+        "block": 9,
+        "heading": "Example guide",
+        "text": "The plan costs €49 per month – or 490 EUR per year.",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "€49"
+          },
+          {
+            "kind": "money",
+            "text": "490 EUR"
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "c8",
+        "source": "json-ld",
+        "line": 13,
+        "block": 0,
+        "path": "$.mainEntity[0].acceptedAnswer.text",
+        "question": "Wie hoch ist die Umsatzgrenze?",
+        "text": "Die Grenze liegt bei 55.000 € netto pro Jahr (Gesetzestext).",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "55.000 €"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/ustg",
+            "text": "Gesetzestext"
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "source": "meta",
+        "line": 6,
+        "block": 0,
+        "path": "meta[description]",
+        "text": "Alles zur Umsatzgrenze von 55.000 € auf einer Seite.",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "55.000 €"
+          }
+        ],
+        "links": []
+      }
+    ]
+  },
+  "sample.md": {
+    "stats": {
+      "blocks": 8,
+      "claims": 5
+    },
+    "claims": [
+      {
+        "id": "c1",
+        "source": "text",
+        "line": 8,
+        "block": 1,
+        "heading": "Example report",
+        "text": "The threshold is €55,000 per year, according to the official guide.",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "€55,000"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/guide",
+            "text": "official guide"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "source": "text",
+        "line": 8,
+        "block": 1,
+        "heading": "Example report",
+        "text": "It was raised on 1 January 2025.",
+        "kinds": [
+          "date"
+        ],
+        "matches": [
+          {
+            "kind": "date",
+            "text": "1 January 2025"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/guide",
+            "text": "official guide"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "source": "text",
+        "line": 10,
+        "block": 2,
+        "heading": "Example report",
+        "text": "Der Beitragssatz beträgt 18,5 % und die Frist endet am 31.3.2027.",
+        "kinds": [
+          "percent",
+          "date"
+        ],
+        "matches": [
+          {
+            "kind": "percent",
+            "text": "18,5 %"
+          },
+          {
+            "kind": "date",
+            "text": "31.3.2027"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.gov/merkblatt.pdf",
+            "text": "Merkblatt"
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "source": "text",
+        "line": 13,
+        "block": 3,
+        "heading": "Example report",
+        "text": "Membership costs 1.234,56 € per year",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "1.234,56 €"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://example.org/fees",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "source": "text",
+        "line": 22,
+        "block": 6,
+        "heading": "Example report",
+        "text": "Pro ; $19.99",
+        "kinds": [
+          "money"
+        ],
+        "matches": [
+          {
+            "kind": "money",
+            "text": "$19.99"
+          }
+        ],
+        "links": []
+      }
+    ]
+  }
+}
