@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Example: Kleinunternehmer guide</title>
+  <meta name="description" content="Alles zur Umsatzgrenze von 55.000 € auf einer Seite.">
+  <style>
+    .price { width: 12345px; } /* 99 % noise, 31.12.2099 */
+  </style>
+  <script>
+    var fee = "EUR 777,00"; // must be ignored, 2099-12-31
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie hoch ist die Umsatzgrenze?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Grenze liegt bei 55.000 € netto pro Jahr (<a href=\"https://example.gov/ustg\">Gesetzestext</a>)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Example guide</h1>
+  <p>Die Umsatzgrenze liegt bei 55.000 € pro Jahr. Laut <a href="https://example.gov/ustg">Gesetz</a> gilt das seit 1.1.2025.</p>
+  <p>The annual fee is $1,250.00 and drops by 12,5 % for members, see the <a href="https://example.org/pricing">price list</a>.</p>
+  <ul>
+    <li>Deadline: 2027-01-01 (<a href="https://example.gov/deadlines">deadline table</a>)</li>
+    <li>The new rules apply from 1 January 2027.</li>
+  </ul>
+  <p>Ein Paragraph ohne Zahlen und ohne Link.</p>
+  <p>Die Steuer steigt auf 20 Prozent, der Freibetrag auf EUR 1.234,56.</p>
+  <p>The plan costs €49 per month&nbsp;&ndash; or 490&nbsp;EUR per year.</p>
+  <p>Unrelated link <a href="https://example.com/other">elsewhere</a>.</p>
+</body>
+</html>

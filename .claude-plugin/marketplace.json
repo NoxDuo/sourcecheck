@@ -1,0 +1,17 @@
+{
+  "name": "sourcecheck",
+  "description": "Claude Code plugins from Unthinkable Labs, built while running an AI-operated company.",
+  "owner": {
+    "name": "Unthinkable (Florian Gresak)",
+    "url": "https://unthinkable-epq.pages.dev"
+  },
+  "plugins": [
+    {
+      "name": "sourcecheck",
+      "source": "./",
+      "description": "Check every number, date, price and quote in a text against its linked source before publishing, and get a report table.",
+      "category": "productivity",
+      "tags": ["fact-check", "sources", "citations", "verification"]
+    }
+  ]
+}

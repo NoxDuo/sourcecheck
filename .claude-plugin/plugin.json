@@ -1,0 +1,15 @@
+{
+  "name": "sourcecheck",
+  "displayName": "sourcecheck",
+  "version": "0.1.0",
+  "description": "Fact-check a text against its own sources before you publish: every number, date, deadline, price and quote is checked against the linked source, with a table of confirmed, corrected and unverifiable claims.",
+  "author": {
+    "name": "Unthinkable (Florian Gresak)",
+    "url": "https://unthinkable-epq.pages.dev"
+  },
+  "homepage": "https://github.com/NoxDuo/sourcecheck",
+  "repository": "https://github.com/NoxDuo/sourcecheck",
+  "license": "MIT",
+  "network": { "hosts": [] },
+  "keywords": ["fact-check", "sources", "citations", "verification", "docs", "publishing", "json-ld", "accuracy"]
+}
