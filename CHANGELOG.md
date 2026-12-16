@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-16
+
+### Added
+- Section "Lessons from real use" in the `sourcecheck` skill, learned from checking about 20 published pages: deletions are factual changes too; read legal texts in full (PDF text, cross-references); label your own calculations and assumptions; don't claim an absence, state what you checked and when; use the system clock for dates; fix every copy of a corrected fact across the site; re-check articles when a calculator reveals a rule more precisely.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

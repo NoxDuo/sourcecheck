@@ -59,6 +59,18 @@ Goal: after this check, every concrete claim in the text is either backed by a s
 
    Quote the source's exact words for every `corrected` or `softened` row. If you changed files, list the files.
 
+## Lessons from real use
+
+These rules come from running this check on about 20 published pages (tax, social insurance, prices, legal rules, customs):
+
+- **Removing a claim is also a factual change.** If you (or an earlier editor) delete or water down a statement because it "looks doubtful", check the source first. A correct requirement (for example a permit an authority demands) that gets deleted makes the text wrong by omission.
+- **Read legal texts in full, not summarized.** For laws and official gazettes, download the PDF and extract the text (for example with `pdftotext`) instead of asking a fetch tool for a summary. Cross-references matter: a sentence like "§ X applies accordingly" can change the result (for example a reduced first adjustment for new cases).
+- **Label your own calculations.** If the text derives a figure (a new rate times an old base, a sum, a rounding) that no source states, keep it only if it is marked as a calculation ("our calculation: 1,308.39 × 1.033") and the inputs are sourced. Where the law is silent (for example on rounding), say that your rule is an assumption.
+- **Don't prove an absence.** "Not yet published" is rarely verifiable. Write what you checked and when: "we found no official publication as of <date>".
+- **Check the date you write.** Use the system clock (`date`) for "as of" lines; never estimate.
+- **Fix every copy.** Facts are often repeated on other pages (FAQs, translations, overview pages, derived calculators). After a correction, search the whole site for the old wording or value and fix it there too.
+- **A tool needs a stricter check than an article.** Building a calculator forces you to read the rule exactly; use that reading to re-check any article that states the same rule.
+
 ## Independent review with a fresh subagent
 
 For important pages (prices, taxes, legal deadlines, anything a reader will act on), the check is stronger when it is done by someone who did not write the text. If you can start subagents, give the check to a fresh subagent: pass it the file paths and these rules, not your own opinion of which claims are right. It will read the sources without the author's assumptions. Then apply its corrections and review its table yourself.
